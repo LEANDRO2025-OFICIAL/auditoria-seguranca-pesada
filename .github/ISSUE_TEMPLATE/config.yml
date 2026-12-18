@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Segurança / Security
+    url: https://github.com/LEANDRO2025-OFICIAL/auditoria-seguranca-pesada/security/advisories/new
+    about: Reporte vulnerabilidades em privado / Report vulnerabilities privately

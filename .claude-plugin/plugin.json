@@ -1,0 +1,20 @@
+{
+  "name": "auditoria-seguranca-pesada",
+  "version": "1.0.0",
+  "description": "Bank-grade security audit and hardening workflow for Claude Code: 4 parallel auditors, fixes with tests, adversarial review and a report.",
+  "author": {
+    "name": "LS AGI Brasil"
+  },
+  "homepage": "https://github.com/LEANDRO2025-OFICIAL/auditoria-seguranca-pesada",
+  "repository": "https://github.com/LEANDRO2025-OFICIAL/auditoria-seguranca-pesada",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-skills",
+    "agent-skills",
+    "security",
+    "appsec",
+    "code-audit",
+    "hardening"
+  ]
+}

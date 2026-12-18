@@ -1,0 +1,67 @@
+name: validar
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  skill-e-instalador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar frontmatter dos SKILL.md
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+          erros = []
+          arquivos = glob.glob("skills/*/SKILL.md")
+          if not arquivos:
+              sys.exit("nenhum skills/*/SKILL.md encontrado")
+          for f in arquivos:
+              txt = open(f, encoding="utf-8").read()
+              m = re.match(r"^---\n(.*?)\n---\n", txt, re.S)
+              if not m:
+                  erros.append(f"{f}: frontmatter ausente"); continue
+              campos = {}
+              for linha in m.group(1).splitlines():
+                  k, _, v = linha.partition(":")
+                  campos[k.strip()] = v.strip().strip('"')
+              pasta = f.split("/")[1]
+              if campos.get("name") != pasta:
+                  erros.append(f"{f}: name '{campos.get('name')}' difere da pasta '{pasta}'")
+              if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", campos.get("name", "")):
+                  erros.append(f"{f}: name deve ser kebab-case minúsculo")
+              d = campos.get("description", "")
+              if not d:
+                  erros.append(f"{f}: description vazia")
+              if len(d) > 1024:
+                  erros.append(f"{f}: description acima de 1024 caracteres")
+              if "\u2014" in txt:
+                  erros.append(f"{f}: contém travessão")
+              if len(txt.splitlines()) > 500:
+                  erros.append(f"{f}: mais de 500 linhas")
+          if erros:
+              print("\n".join(erros)); sys.exit(1)
+          print("frontmatter OK:", ", ".join(arquivos))
+          PY
+
+      - name: Validar JSON do plugin e do marketplace
+        run: |
+          python3 -m json.tool .claude-plugin/plugin.json > /dev/null
+          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+
+      - name: shellcheck no install.sh
+        run: shellcheck install.sh
+
+      - name: Teste do instalador em HOME temporário
+        run: |
+          export HOME="$(mktemp -d)"
+          ./install.sh
+          ./install.sh
+          test -f "$HOME/.claude/skills/auditoria-seguranca-pesada/SKILL.md"
+          ./install.sh --uninstall
+          test ! -e "$HOME/.claude/skills/auditoria-seguranca-pesada"

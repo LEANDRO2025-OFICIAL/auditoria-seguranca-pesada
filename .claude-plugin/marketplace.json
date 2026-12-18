@@ -1,0 +1,15 @@
+{
+  "name": "ls-agi-auditoria-seguranca-pesada",
+  "description": "Bank-grade security audit and hardening workflow for Claude Code: 4 parallel auditors, fixes with tests, adversarial review and a report.",
+  "owner": {
+    "name": "LS AGI Brasil"
+  },
+  "plugins": [
+    {
+      "name": "auditoria-seguranca-pesada",
+      "source": "./",
+      "description": "Bank-grade security audit and hardening workflow for Claude Code: 4 parallel auditors, fixes with tests, adversarial review and a report.",
+      "version": "1.0.0"
+    }
+  ]
+}

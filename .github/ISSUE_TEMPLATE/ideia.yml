@@ -1,0 +1,15 @@
+name: Ideia / Feature
+description: Sugira uma melhoria / Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Ideia / Idea
+      description: Qual problema isso resolve? / What problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: exemplo
+    attributes:
+      label: Exemplo de uso / Usage example
